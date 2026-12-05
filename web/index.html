@@ -1,0 +1,554 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Healora — Personal Health Appointment Scheduler</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <div id="toastContainer" class="toast-container" aria-live="polite"></div>
+
+  <!-- Sticky Navigation Bar -->
+  <header class="topbar no-print">
+    <div class="topbar-inner">
+      <a href="#home" class="brand" id="brandLink" aria-label="Healora Home">
+        <div class="brand-logo" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+            <rect x="3" y="4" width="18" height="17" rx="4" stroke="currentColor" stroke-width="2"/>
+            <path d="M8 2v4M16 2v4M3 9h18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+            <path d="M12 12v5M9.5 14.5h5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <div>
+          <span class="brand-name">Healora</span>
+          <span class="brand-tagline">Healthcare appointments, made simpler.</span>
+        </div>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary Navigation">
+        <button type="button" class="nav-link active" data-target="slide-1">Home</button>
+        <button type="button" class="nav-link" data-target="slide-2">How It Works</button>
+        <button type="button" class="nav-link" data-target="slide-3">Features</button>
+        <button type="button" class="nav-link" data-scroll="#workspace">Appointments</button>
+        <button type="button" class="nav-link" data-scroll="#about">About</button>
+      </nav>
+
+      <div class="topbar-actions">
+        <button type="button" id="themeToggle" class="theme-toggle" aria-label="Toggle Light or Dark Mode" title="Toggle Light/Dark Mode">
+          <span id="themeIcon" aria-hidden="true">🌙</span>
+          <span id="themeLabel">Dark</span>
+        </button>
+        <button type="button" class="btn btn-primary btn-sm" data-scroll="#workspace">Book Visit</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Controlled Horizontal Storytelling Showcase -->
+  <section id="home" class="showcase-wrapper no-print" aria-label="Healora Overview">
+    <canvas id="ambientCanvas" class="ambient-canvas" aria-hidden="true"></canvas>
+    <div class="showcase-track" id="showcaseTrack">
+
+      <!-- Section 1: Welcome to Healora -->
+      <article class="story-slide" id="slide-1" data-index="0">
+        <div class="slide-inner hero-grid">
+          <div class="hero-copy">
+            <span class="eyebrow">Problem Statement 35 &bull; Personal Health Appointment Scheduler</span>
+            <h1>
+              Your Health Deserves Better
+              <span class="typewriter-wrap"><span id="heroTypewriter">Scheduling.</span><span class="typewriter-cursor" aria-hidden="true">|</span></span>
+            </h1>
+            <p class="hero-desc">
+              Manage appointments effortlessly. Register, book visits, and keep track of your
+              appointments with a simple and reliable experience.
+            </p>
+            <div class="hero-ctas">
+              <button type="button" class="btn btn-primary btn-lg" data-scroll="#workspace">
+                Book an Appointment
+              </button>
+              <button type="button" class="btn btn-outline btn-lg" data-target="slide-2">
+                Explore Healora &rarr;
+              </button>
+            </div>
+          </div>
+
+          <!-- Composed Healthcare Illustration & Live Preview Visual -->
+          <div class="hero-visual" aria-label="Healora Clinic Preview">
+            <div class="visual-card">
+              <div class="visual-header">
+                <div class="visual-doc">
+                  <div class="doc-avatar">NR</div>
+                  <div>
+                    <div class="doc-title" id="heroDoctorName">Dr. Nandini Rao</div>
+                    <div class="doc-sub" id="heroDoctorSpec">General Physician &bull; D001</div>
+                  </div>
+                </div>
+                <span class="pill pill-teal">Available Today</span>
+              </div>
+              <div class="visual-metrics">
+                <div class="vm-box">
+                  <span class="vm-num" id="heroStatPatients">0</span>
+                  <span class="vm-lbl">Patients</span>
+                </div>
+                <div class="vm-box">
+                  <span class="vm-num" id="heroStatToday">0</span>
+                  <span class="vm-lbl">Today</span>
+                </div>
+                <div class="vm-box">
+                  <span class="vm-num" id="heroStatTotal">0</span>
+                  <span class="vm-lbl">Total Visits</span>
+                </div>
+              </div>
+              <div class="visual-slots-preview">
+                <div class="vsp-title">Live Clinic Slot Guard</div>
+                <div class="vsp-row">
+                  <span class="vsp-chip busy">09:30 Booked</span>
+                  <span class="vsp-chip free">10:00 Open</span>
+                  <span class="vsp-chip busy">10:30 Booked</span>
+                  <span class="vsp-chip free">11:30 Open</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- Section 2: How It Works -->
+      <article class="story-slide" id="slide-2" data-index="1">
+        <div class="slide-inner">
+          <div class="slide-header">
+            <span class="eyebrow">How It Works</span>
+            <h2>Four Simple Steps to a Confirmed Visit</h2>
+            <p>Designed for front-desk speed and clarity without clutter.</p>
+          </div>
+          <div class="steps-grid">
+            <div class="step-card">
+              <div class="step-num">01</div>
+              <h3>Register Patient</h3>
+              <p>Enter patient name, age, and phone number. Healora automatically assigns a unique ID (e.g., P001).</p>
+            </div>
+            <div class="step-card">
+              <div class="step-num">02</div>
+              <h3>Select Date &amp; Slot</h3>
+              <p>Pick today or a future date and see open vs. occupied doctor time slots immediately.</p>
+            </div>
+            <div class="step-card">
+              <div class="step-num">03</div>
+              <h3>Conflict Guard</h3>
+              <p>The Java backend prevents double-booking the doctor at the same date and time.</p>
+            </div>
+            <div class="step-card">
+              <div class="step-num">04</div>
+              <h3>Track &amp; Manage</h3>
+              <p>View the daily schedule, search history, or cancel a visit to free the slot instantly.</p>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- Section 3: Features -->
+      <article class="story-slide" id="slide-3" data-index="2">
+        <div class="slide-inner">
+          <div class="slide-header">
+            <span class="eyebrow">Core Capabilities</span>
+            <h2>Built Around Clinic Reliability</h2>
+            <p>Every workflow is backed by object-oriented Java validation and in-memory speed.</p>
+          </div>
+          <div class="features-grid">
+            <div class="feature-card">
+              <div class="feature-icon fi-blue">👤</div>
+              <h3>Patient Registration</h3>
+              <p>Auto-generated unique Patient IDs, age &amp; phone validation, and instant search by ID or name.</p>
+            </div>
+            <div class="feature-card">
+              <div class="feature-icon fi-teal">📅</div>
+              <h3>Appointment Booking</h3>
+              <p>Fast booking with our attending physician, rejecting empty fields, malformed times, and past dates.</p>
+            </div>
+            <div class="feature-card">
+              <div class="feature-icon fi-amber">🛡️</div>
+              <h3>Conflict Detection</h3>
+              <p>Compares Doctor ID, date, time, and active status so two patients never collide on the same slot.</p>
+            </div>
+            <div class="feature-card">
+              <div class="feature-icon fi-indigo">📋</div>
+              <h3>Appointment Management</h3>
+              <p>Cancel appointments cleanly without erasing history, filter by status, and print daily reports.</p>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- Section 4: Appointment Management -->
+      <article class="story-slide" id="slide-4" data-index="3">
+        <div class="slide-inner split-panel">
+          <div>
+            <span class="eyebrow">Interactive Workspace</span>
+            <h2>Real-Time Clinic Dashboard</h2>
+            <p class="hero-desc">
+              Jump directly into the live Healora Clinic Workspace below to register patients,
+              check slot availability, and book or cancel appointments against the Java backend.
+            </p>
+            <div class="hero-ctas">
+              <button type="button" class="btn btn-primary btn-lg" data-scroll="#workspace">
+                Open Booking Dashboard
+              </button>
+              <button type="button" class="btn btn-outline btn-lg" data-target="slide-5">
+                Preview Today's List &rarr;
+              </button>
+            </div>
+          </div>
+          <div class="management-checklist">
+            <div class="check-item"><span class="check-badge">&#10003;</span> Live Patient &amp; Appointment Counters</div>
+            <div class="check-item"><span class="check-badge">&#10003;</span> Clickable Slot Availability Grid</div>
+            <div class="check-item"><span class="check-badge">&#10003;</span> Instant 409 Conflict Alerts</div>
+            <div class="check-item"><span class="check-badge">&#10003;</span> Print-Ready Daily Schedule</div>
+          </div>
+        </div>
+      </article>
+
+      <!-- Section 5: Your Appointments -->
+      <article class="story-slide" id="slide-5" data-index="4">
+        <div class="slide-inner">
+          <div class="slide-header-row">
+            <div>
+              <span class="eyebrow">Live Snapshot</span>
+              <h2>Your Appointments Today</h2>
+              <p>Synced directly with the Java `AppointmentManager` service.</p>
+            </div>
+            <button type="button" class="btn btn-teal" data-scroll="#workspace">Manage All Appointments</button>
+          </div>
+          <div class="card preview-table-card">
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Appt ID</th>
+                    <th>Time</th>
+                    <th>Patient</th>
+                    <th>Reason</th>
+                    <th>Status</th>
+                  </tr>
+                </thead>
+                <tbody id="showcaseDailyPreview"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- Section 6: Get Started -->
+      <article class="story-slide" id="slide-6" data-index="5">
+        <div class="slide-inner cta-final">
+          <span class="eyebrow">Ready to Begin</span>
+          <h2>Simple, Conflict-Free Clinic Scheduling.</h2>
+          <p class="hero-desc">
+            Start registering patients and managing daily appointments in the Healora workspace below.
+          </p>
+          <div class="hero-ctas" style="justify-content:center;">
+            <button type="button" class="btn btn-primary btn-lg" data-scroll="#workspace">
+              Book an Appointment Now
+            </button>
+          </div>
+        </div>
+      </article>
+
+    </div>
+
+    <!-- Horizontal Navigation Controls & Section Indicators -->
+    <div class="showcase-controls">
+      <button type="button" id="prevSlideBtn" class="slide-arrow" aria-label="Previous section">&larr; Prev</button>
+      <div class="slide-dots" id="slideDots" role="tablist" aria-label="Showcase sections">
+        <button type="button" class="dot-btn active" data-target="slide-1" aria-label="Section 1: Welcome"></button>
+        <button type="button" class="dot-btn" data-target="slide-2" aria-label="Section 2: How It Works"></button>
+        <button type="button" class="dot-btn" data-target="slide-3" aria-label="Section 3: Features"></button>
+        <button type="button" class="dot-btn" data-target="slide-4" aria-label="Section 4: Management"></button>
+        <button type="button" class="dot-btn" data-target="slide-5" aria-label="Section 5: Appointments"></button>
+        <button type="button" class="dot-btn" data-target="slide-6" aria-label="Section 6: Get Started"></button>
+      </div>
+      <button type="button" id="nextSlideBtn" class="slide-arrow" aria-label="Next section">Next &rarr;</button>
+    </div>
+  </section>
+
+  <!-- Full Interactive Clinic Workspace -->
+  <main id="workspace" class="container">
+    <div class="workspace-banner no-print">
+      <div>
+        <span class="eyebrow">Healora Clinic Workspace</span>
+        <h2>Personal Health Appointment Scheduler</h2>
+      </div>
+      <div class="doctor-badge" id="doctorBadge">
+        <span class="doctor-dot"></span>
+        <div>
+          <div class="doctor-name" id="doctorName">2 Clinic Doctors</div>
+          <div class="doctor-meta" id="doctorMeta">Dr. Nandini Rao &bull; Dr. Arjun Mehta</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Dashboard Summary Cards -->
+    <section class="stats-grid" aria-label="Clinic Dashboard Summary">
+      <article class="stat-card">
+        <div class="stat-label">Total Registered Patients</div>
+        <div class="stat-value" id="statPatients">0</div>
+      </article>
+      <article class="stat-card">
+        <div class="stat-label">Total Appointments</div>
+        <div class="stat-value" id="statTotalAppointments">0</div>
+      </article>
+      <article class="stat-card stat-card-teal">
+        <div class="stat-label">Today's Appointments</div>
+        <div class="stat-value" id="statTodayAppointments">0</div>
+      </article>
+      <article class="stat-card stat-card-muted">
+        <div class="stat-label">Cancelled Appointments</div>
+        <div class="stat-value" id="statCancelledAppointments">0</div>
+      </article>
+    </section>
+
+    <!-- Workspace View Tabs -->
+    <div class="workspace-tabs no-print" role="tablist" aria-label="Clinic Workspace Views">
+      <button type="button" class="ws-tab active" data-tab="tab-booking" role="tab" aria-selected="true">
+        Book &amp; Register
+      </button>
+      <button type="button" class="ws-tab" data-tab="tab-daily" role="tab" aria-selected="false">
+        Daily Schedule
+      </button>
+      <button type="button" class="ws-tab" data-tab="tab-records" role="tab" aria-selected="false">
+        All Appointments &amp; Patients
+      </button>
+    </div>
+
+    <!-- Tab 1: Book & Register (Spacious 2-Column Layout) -->
+    <div id="tab-booking" class="ws-panel active no-print">
+      <div class="booking-split-grid">
+        <!-- Patient Registration -->
+        <section class="card card-spacious">
+          <div class="card-header">
+            <div>
+              <h2>Register New Patient</h2>
+              <p class="card-subtitle">Creates a unique Patient ID automatically</p>
+            </div>
+            <span class="pill pill-teal">Auto ID</span>
+          </div>
+          <form id="patientForm" autocomplete="off" novalidate>
+            <div class="form-group">
+              <label for="patientName">Patient Name <span class="req">*</span></label>
+              <input type="text" id="patientName" autocomplete="off" placeholder="e.g., Ananya Reddy" required>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="patientAge">Age <span class="req">*</span></label>
+                <input type="number" id="patientAge" autocomplete="off" min="1" max="120" placeholder="e.g., 29" required>
+              </div>
+              <div class="form-group">
+                <label for="patientPhone">Phone Number <span class="req">*</span></label>
+                <input type="tel" id="patientPhone" autocomplete="off" placeholder="e.g., 9876543210" required>
+              </div>
+            </div>
+            <div class="save-choice" role="group" aria-label="Save option for patient">
+              <label class="save-option">
+                <input type="radio" name="patientSaveMode" value="true" checked>
+                <span>Save to Register</span>
+              </label>
+              <label class="save-option">
+                <input type="radio" name="patientSaveMode" value="false">
+                <span>Do Not Save (Validate Only)</span>
+              </label>
+            </div>
+            <div class="form-actions-row">
+              <button type="submit" class="btn btn-outline-accent">Submit Patient</button>
+              <button type="button" id="clearPatientBtn" class="btn btn-outline">Clear</button>
+            </div>
+          </form>
+        </section>
+
+        <!-- Book Appointment -->
+        <section class="card card-spacious">
+          <div class="card-header">
+            <div>
+              <h2>Book Appointment</h2>
+              <p class="card-subtitle">Real-time conflict protection per doctor</p>
+            </div>
+            <span class="pill pill-blue">2 Doctors</span>
+          </div>
+          <form id="bookingForm" autocomplete="off" novalidate>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="bookingPatient">Select Patient <span class="req">*</span></label>
+                <select id="bookingPatient" required>
+                  <option value="">-- Choose a registered patient --</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="bookingDoctor">Select Doctor <span class="req">*</span></label>
+                <select id="bookingDoctor" required>
+                  <option value="D001">D001 — Dr. Nandini Rao (General Physician)</option>
+                  <option value="D002">D002 — Dr. Arjun Mehta (Internal Medicine)</option>
+                </select>
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="bookingDate">Date <span class="req">*</span></label>
+                <input type="date" id="bookingDate" autocomplete="off" required>
+              </div>
+              <div class="form-group">
+                <label for="bookingTime">Time <span class="req">*</span></label>
+                <input type="time" id="bookingTime" autocomplete="off" required>
+              </div>
+            </div>
+
+            <!-- Automatic Slot Availability Indicator -->
+            <div class="slot-box">
+              <div class="slot-box-header">
+                <span id="slotBoxTitle">Clinic Slot Availability</span>
+                <span class="slot-legend">
+                  <i class="dot dot-free"></i> Free
+                  <i class="dot dot-busy"></i> Occupied
+                </span>
+              </div>
+              <div id="slotGrid" class="slot-grid"></div>
+            </div>
+
+            <div class="form-group">
+              <label for="bookingReason">Reason for Appointment <span class="req">*</span></label>
+              <input type="text" id="bookingReason" autocomplete="off" placeholder="e.g., Fever &amp; consultation" required>
+            </div>
+            <div class="save-choice" role="group" aria-label="Save option for appointment">
+              <label class="save-option">
+                <input type="radio" name="bookingSaveMode" value="true" checked>
+                <span>Save Appointment</span>
+              </label>
+              <label class="save-option">
+                <input type="radio" name="bookingSaveMode" value="false">
+                <span>Do Not Save (Check Availability Only)</span>
+              </label>
+            </div>
+            <div class="form-actions-row">
+              <button type="submit" class="btn btn-primary">Submit Appointment</button>
+              <button type="button" id="clearBookingBtn" class="btn btn-outline">Clear</button>
+            </div>
+          </form>
+        </section>
+      </div>
+    </div>
+
+    <!-- Tab 2: Daily Schedule -->
+    <div id="tab-daily" class="ws-panel">
+      <section class="card card-spacious printable-area">
+        <div class="card-header wrap-header">
+          <div>
+            <h2>Daily Appointment List</h2>
+            <p class="card-subtitle" id="dailySummaryText">Showing appointments for selected date</p>
+          </div>
+          <div class="daily-controls no-print">
+            <input type="date" id="dailyDatePicker" aria-label="Select date for daily appointments">
+            <button type="button" id="todayBtn" class="btn btn-outline">Today</button>
+            <button type="button" id="printReportBtn" class="btn btn-outline">Print Report</button>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Appt ID</th>
+                <th>Time</th>
+                <th>Patient</th>
+                <th>Doctor</th>
+                <th>Reason</th>
+                <th>Status</th>
+                <th class="no-print">Action</th>
+              </tr>
+            </thead>
+            <tbody id="dailyTableBody"></tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+
+    <!-- Tab 3: All Appointments & Patients -->
+    <div id="tab-records" class="ws-panel no-print">
+      <div class="records-stack">
+        <!-- All Appointments & History -->
+        <section class="card card-spacious">
+          <div class="card-header wrap-header">
+            <div>
+              <h2>Appointment Management &amp; History</h2>
+              <p class="card-subtitle">Search by Appointment ID or filter by date and status</p>
+            </div>
+            <div class="filter-bar">
+              <input type="text" id="apptSearchInput" placeholder="Search ID, patient, reason...">
+              <input type="date" id="apptFilterDate" aria-label="Filter by date">
+              <select id="apptFilterStatus" aria-label="Filter by status">
+                <option value="ALL">All Statuses</option>
+                <option value="SCHEDULED">Scheduled</option>
+                <option value="CANCELLED">Cancelled</option>
+              </select>
+              <button type="button" id="clearFiltersBtn" class="btn btn-outline">Reset</button>
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Appt ID</th>
+                  <th>Patient ID</th>
+                  <th>Patient Name</th>
+                  <th>Date</th>
+                  <th>Time</th>
+                  <th>Doctor</th>
+                  <th>Reason</th>
+                  <th>Status</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="allAppointmentsBody"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- Registered Patients Directory -->
+        <section class="card card-spacious">
+          <div class="card-header wrap-header">
+            <div>
+              <h2>Registered Patients</h2>
+              <p class="card-subtitle">Search patients by ID or name</p>
+            </div>
+            <div class="filter-bar">
+              <input type="text" id="patientSearchInput" placeholder="Search Patient ID or Name...">
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Patient ID</th>
+                  <th>Name</th>
+                  <th>Age</th>
+                  <th>Phone</th>
+                  <th>Action</th>
+                </tr>
+              </thead>
+              <tbody id="patientsTableBody"></tbody>
+            </table>
+          </div>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <!-- About & Footer -->
+  <footer id="about" class="site-footer no-print">
+    <div class="footer-inner">
+      <div>
+        <div class="footer-brand">Healora &mdash; Personal Health Appointment Scheduler</div>
+        <p class="footer-note">Official Problem Statement 35 &bull; IARE AAT-II Object-Oriented Programming Hackathon</p>
+      </div>
+      <div class="footer-credit">Developed by CogniHex</div>
+    </div>
+  </footer>
+
+  <script src="/app.js"></script>
+</body>
+</html>
