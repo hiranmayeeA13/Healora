@@ -19,7 +19,8 @@ import java.util.List;
  * Initializes two sample doctors, loads demonstration data, and starts the built-in HttpServer.
  */
 public class Main {
-    private static final int PORT = 8080;
+    private static final int PORT =
+    Integer.parseInt(System.getenv().getOrDefault("PORT", "8080"));
 
     public static void main(String[] args) {
         // 1. Two predefined sample doctors for the clinic
